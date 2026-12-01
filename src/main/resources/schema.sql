@@ -28,6 +28,7 @@ CREATE TABLE showtimes (
     start_time      TIMESTAMP NOT NULL,
     price           BIGINT    NOT NULL,
     available_seats INT       NOT NULL,
+    CONSTRAINT ck_showtimes_available_seats CHECK (available_seats >= 0),
     CONSTRAINT fk_showtimes_movie FOREIGN KEY (movie_id) REFERENCES movies (id),
     CONSTRAINT fk_showtimes_room  FOREIGN KEY (room_id)  REFERENCES rooms (id)
 );
@@ -50,6 +51,8 @@ CREATE TABLE bookings (
     status       VARCHAR(10) NOT NULL,
     payment_ref  VARCHAR(50),
     created_at   TIMESTAMP   NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT ck_bookings_confirmed_payment_ref
+        CHECK (status <> 'CONFIRMED' OR payment_ref IS NOT NULL),
     CONSTRAINT fk_bookings_customer FOREIGN KEY (customer_id) REFERENCES customers (id),
     CONSTRAINT fk_bookings_showtime FOREIGN KEY (showtime_id) REFERENCES showtimes (id)
 );

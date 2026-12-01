@@ -10,9 +10,14 @@ public record BookingResponse(
         LocalDateTime starttime,
         Integer quantity,
         Long totalAmount,
-        String status){
+        String status,
+        Long customerId,
+        Long showtimeId,
+        String paymentRef,
+        LocalDateTime createdAt) {
     public static BookingResponse from(Booking b) {
         return new BookingResponse(b.getId(), b.getCustomer().getName(), b.getMovie().getTitle(),
-                (LocalDateTime) b.getStarttime(), b.getQuantity(), b.getTotalAmount(), b.getStatus());
+                (LocalDateTime) b.getStarttime(), b.getQuantity(), b.getTotalAmount(), b.getStatus(),
+                b.getCustomer().getId(), b.getShowtime().getId(), b.getPaymentRef(), b.getCreatedAt());
     }
 }
